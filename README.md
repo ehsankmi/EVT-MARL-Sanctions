@@ -6,6 +6,8 @@ Research prototype: tail-risk-aware multi-agent learning under heavy-tailed shoc
 
 ## What this repository contains
 
+- `app/main.py` - illustrative Streamlit dashboard (see note below).
+- `core/network_sim.py` - network and shock generator used by the dashboard.
 - `src/agents.py` - `FirmAgent` with tabular Q-learning (15 states, 3 exposure actions).
 - `src/evt_utils.py` - peaks-over-threshold GPD fit, closed-form CVaR, fragility-index helper.
 - `phase3_baseline.py` - risk-neutral baseline (10 agents, bootstrapped real shocks).
@@ -14,8 +16,9 @@ Research prototype: tail-risk-aware multi-agent learning under heavy-tailed shoc
 - `data/sanctions_events.csv` - 21 hand-compiled sanctions events (2012-2025) with a subjective severity score.
 - `data/README.md` - how to download the exchange-rate and TEDPIX data.
 
-**Two code lines.** The experiments reported in the preprint use `src/` and the `phase*.py` scripts, which have no network/graph layer: agents interact only through a shared shock, a liquidity-cost term and a bankruptcy-contagion rule. The `app/` (interactive dashboard) and `core/` folders were developed separately with another AI assistant (Gemini) and have **not** been verified to reproduce the preprint's results; any graph-based model there is a different implementation. The previous README listed notebooks and files (`notebooks/`, `src/environment.py`, `src/fragility.py`, `src/download_data.py`) that do not exist.
+**Two code lines.** The experiments reported in the preprint use `src/` and the `phase*.py` scripts, which have no network/graph layer: agents interact only through a shared shock, a liquidity-cost term and a bankruptcy-contagion rule.
 
+The `app/` and `core/` folders contain a separate, illustrative dashboard (Streamlit) of heavy-tailed shocks on a random scale-free network: each agent receives an independent Pareto shock and fails if it exceeds its capacity, with an optional spillover rule that passes load to neighbours. **It is not the MARL experiment** and does not use the real data or reproduce the preprint's results. It was developed with AI assistance (Gemini, then edited with Claude). Run it with `streamlit run app/main.py`.
 ## Model in brief
 
 - Reward (risk-aware): return minus `lambda1 * CVaR(individual)` minus `lambda2 * systemic term`.
