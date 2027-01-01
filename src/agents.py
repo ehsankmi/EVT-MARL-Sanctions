@@ -21,7 +21,7 @@ ACTION_PROFILES = {
 }
 
 N_ACTIONS = len(ACTION_PROFILES)
-
+ACTION_NAMES = [ACTION_PROFILES[a]["name"] for a in range(N_ACTIONS)]
 
 class FirmAgent:
     """
